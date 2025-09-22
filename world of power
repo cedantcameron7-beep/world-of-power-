@@ -1,0 +1,75 @@
+!DOCTYPE html>
+<html>
+<head>
+  <title>Medieval Kingdom Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; }
+    button { margin: 5px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Medieval Kingdom Game</h1>
+  <p>Role: <span id="role">Peasant</span></p>
+  <p>Gold: <span id="gold">0</span></p>
+
+  <button id="workBtn">Work</button>
+  <br>
+  <button onclick="upgradeRole('Noble', 100)">Upgrade to Noble (100 gold)</button>
+  <button onclick="upgradeRole('Church Leader', 300)">Upgrade to Church Leader (300 gold)</button>
+  <button onclick="upgradeRole('Governor', 500)">Upgrade to Governor (500 gold)</button>
+  <button onclick="upgradeRole('King', 1000)">Upgrade to King (1000 gold)</button>
+
+  <script>
+    let role = 'Peasant';
+    let gold = 0;
+
+    const roleElement = document.getElementById('role');
+    const goldElement = document.getElementById('gold');
+    const workBtn = document.getElementById('workBtn');
+
+    function updateDisplay() {
+      roleElement.textContent = role;
+      goldElement.textContent = gold;
+    }
+
+    function work() {
+      let earnings = 0;
+      switch(role) {
+        case 'Peasant':
+          earnings = 10;
+          break;
+        case 'Noble':
+          earnings = 30;
+          break;
+        case 'Church Leader':
+          earnings = 25;
+          break;
+        case 'Governor':
+          earnings = 50;
+          break;
+        case 'King':
+          earnings = 100;
+          break;
+      }
+      gold += earnings;
+      alert(`You worked as a ${role} and earned ${earnings} gold.`);
+      updateDisplay();
+    }
+
+    function upgradeRole(newRole, cost) {
+      if (gold >= cost) {
+        gold -= cost;
+        role = newRole;
+        alert(`Congratulations! You are now a ${newRole}.`);
+        updateDisplay();
+      } else {
+        alert(`You need ${cost - gold} more gold to become a ${newRole}.`);
+      }
+    }
+
+    workBtn.addEventListener('click', work);
+
+    updateDisplay();
+  </script>
+</body>
+</html>
